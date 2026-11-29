@@ -1,5 +1,6 @@
 ///|
 /// Persistent Adam moments and bias-correction step.
+#derive(ToJson, FromJson)
 pub struct Adam {
   first : Array[Double]
   second : Array[Double]
@@ -8,7 +9,7 @@ pub struct Adam {
   beta1 : Double
   beta2 : Double
   epsilon : Double
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn Adam::new(

@@ -1,9 +1,10 @@
 ///|
 /// Dense checked linear algebra. Inputs are copied; callers retain ownership.
+#derive(Debug)
 pub suberror LinearAlgebraError {
   Invalid(String)
   Singular(Int32)
-} derive(Debug)
+}
 
 ///|
 fn finite(x : Double) -> Bool {

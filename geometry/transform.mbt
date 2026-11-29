@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Basis3 {
   xx : Double
   xy : Double
@@ -9,13 +10,14 @@ pub(all) struct Basis3 {
   zx : Double
   zy : Double
   zz : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Transform3 {
   basis : Basis3
   translation : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn identity_basis3() -> Basis3 {

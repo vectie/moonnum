@@ -1,5 +1,9 @@
 import {
   "moonbitlang/core/debug",
+}
+
+#cfg(target="native")
+import {
   "moonbitlang/core/encoding/utf8",
 }
 
@@ -12,6 +16,7 @@ options(
   },
 )
 
+#cfg(target="native")
 import {
   "vectie/moonnum/blas",
   "moonbitlang/core/env",

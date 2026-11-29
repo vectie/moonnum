@@ -1,12 +1,13 @@
 ///|
 /// Column-pivoted Householder QR result. Rank-deficient solutions set free pivoted coordinates to zero; they are basic least-squares solutions, not Moore-Penrose minimum-norm solutions.
+#derive(Debug)
 pub(all) struct LeastSquares {
   solution : Array[Array[Double]]
   rank : Int32
   residual_sum_squares : Array[Double]
   condition_estimate : Double
   pivots : Array[Int32]
-} derive(Debug)
+}
 
 ///|
 /// Stable scaled Euclidean norm avoids overflow from squaring large coordinates and explicitly rejects norms outside finite Double range.

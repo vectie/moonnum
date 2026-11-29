@@ -1,9 +1,10 @@
 ///|
 /// Reverse-mode scalar node. A tape owns nodes; never mix values from tapes.
+#derive(Debug)
 pub struct Value {
   id : Int32
   value : Double
-} derive(Debug)
+}
 
 ///|
 struct Node {

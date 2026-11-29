@@ -14,55 +14,59 @@ pub fn fit_normalization(Array[Array[Double]], Double) -> Normalization
 // Errors
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub struct Adam {
   first : Array[Double]
   second : Array[Double]
-  mut steps : Int
+  mut steps : Int32
   mut learning_rate : Double
   beta1 : Double
   beta2 : Double
   epsilon : Double
-} derive(ToJson, @json.FromJson)
-pub fn Adam::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Adam::new(Int, Double, beta1? : Double, beta2? : Double, epsilon? : Double) -> Self
+}
+pub fn Adam::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Adam::new(Int32, Double, beta1? : Double, beta2? : Double, epsilon? : Double) -> Self
 pub fn Adam::restore(Self, Self) -> Unit
 pub fn Adam::set_learning_rate(Self, Double) -> Unit
 pub fn Adam::snapshot(Self) -> Self
 pub fn Adam::step(Self, Array[Double], Tape, Array[Value], max_norm? : Double, max_value? : Double, gradient_trace? : (Array[Double], Array[Double], Double) -> Unit) -> Double
-pub fn Adam::to_json(Self) -> Json
+pub fn Adam::to_json(Self) -> @json.Json
 
 type LinearBlock
 
+#derive(@debug.Debug)
 pub(all) struct MLP {
-  dimensions : Array[Int]
+  dimensions : Array[Int32]
   parameters : Array[Double]
-} derive(@debug.Debug)
+}
 pub fn MLP::bind(Self, Tape) -> Array[Value]
 pub fn MLP::forward(Self, Tape, Array[Value], Array[Value]) -> Array[Value]
-pub fn MLP::new(Array[Int], Rng, zero_last? : Bool) -> Self
+pub fn MLP::new(Array[Int32], Rng, zero_last? : Bool) -> Self
 pub fn MLP::predict(Self, Array[Double]) -> Array[Double]
 pub fn MLP::snapshot(Self) -> Self
 pub fn MLP::to_repr(Self) -> @debug.Repr
 
 type Node
 
+#derive(@debug.Debug)
 pub(all) struct Normalization {
   mean : Array[Double]
   scale : Array[Double]
-} derive(@debug.Debug)
+}
 pub fn Normalization::apply(Self, Tape, Array[Value]) -> Array[Value]
 pub fn Normalization::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub struct Rng {
   // private fields
-} derive(@debug.Debug)
-pub fn Rng::index(Self, Int) -> Int
-pub fn Rng::new(UInt) -> Self
+}
+pub fn Rng::index(Self, Int32) -> Int32
+pub fn Rng::new(UInt32) -> Self
 pub fn Rng::normal(Self) -> Double
-pub fn Rng::set_state(Self, UInt) -> Unit
+pub fn Rng::set_state(Self, UInt32) -> Unit
 pub fn[T] Rng::shuffle(Self, Array[T]) -> Unit
 pub fn Rng::snapshot(Self) -> Self
-pub fn Rng::state(Self) -> UInt
+pub fn Rng::state(Self) -> UInt32
 pub fn Rng::to_repr(Self) -> @debug.Repr
 pub fn Rng::uniform(Self) -> Double
 
@@ -79,14 +83,14 @@ pub fn Tape::cos(Self, Value) -> Value
 pub fn Tape::div(Self, Value, Value) -> Value
 pub fn Tape::exp(Self, Value) -> Value
 pub fn Tape::gradient(Self, Value) -> Double
-pub fn Tape::linear(Self, Array[Value], Array[Value], Int, offset? : Int) -> Array[Value]
+pub fn Tape::linear(Self, Array[Value], Array[Value], Int32, offset? : Int32) -> Array[Value]
 pub fn Tape::log(Self, Value) -> Value
 pub fn Tape::maximum(Self, Value, Value) -> Value
 pub fn Tape::mean(Self, Array[Value]) -> Value
 pub fn Tape::minimum(Self, Value, Value) -> Value
 pub fn Tape::mul(Self, Value, Value) -> Value
 pub fn Tape::new() -> Self
-pub fn Tape::node_count(Self) -> Int
+pub fn Tape::node_count(Self) -> Int32
 pub fn Tape::scalar(Self, Double) -> Value
 pub fn Tape::scale(Self, Value, Double) -> Value
 pub fn Tape::sigmoid(Self, Value) -> Value
@@ -97,10 +101,11 @@ pub fn Tape::sub(Self, Value, Value) -> Value
 pub fn Tape::tanh(Self, Value) -> Value
 pub fn Tape::vector(Self, Array[Double]) -> Array[Value]
 
+#derive(@debug.Debug)
 pub struct Value {
-  id : Int
+  id : Int32
   value : Double
-} derive(@debug.Debug)
+}
 pub fn Value::to_repr(Self) -> @debug.Repr
 
 // Type aliases

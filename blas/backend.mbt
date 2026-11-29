@@ -6,10 +6,11 @@ pub struct Backend {
 }
 
 ///|
+#derive(Debug)
 pub suberror BlasError {
   Invalid(String)
   Unavailable(String)
-} derive(Debug)
+}
 
 ///|
 pub fn Backend::portable() -> Backend {

@@ -1,29 +1,33 @@
 ///|
 /// Explicit storage precision. F32 stores actual MoonBit Float values; accessors widen to Double without changing storage precision.
+#derive(Debug, Eq)
 pub(all) enum DType {
   F32
   F64
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug)
 enum Storage {
   Single(Array[Float])
   DoublePrecision(Array[Double])
-} derive(Debug)
+}
 
 ///|
 /// Views share storage, including negative and zero strides. Metadata accessors return copies so callers cannot invalidate the view.
+#derive(Debug)
 pub struct Tensor {
   priv storage : Storage
   priv dimensions : Array[Int32]
   priv steps : Array[Int32]
   priv offset : Int32
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub suberror TensorError {
   Invalid(String)
-} derive(Debug)
+}
 
 ///|
 fn element_count(shape : Array[Int32]) -> Int32 raise TensorError {

@@ -1,8 +1,9 @@
 ///|
 /// Portable RNG, intentionally distinct from Torch RNG.
+#derive(Debug)
 pub struct Rng {
   priv mut state : UInt32
-} derive(Debug)
+}
 
 ///|
 pub fn Rng::new(seed : UInt32) -> Rng {
@@ -60,10 +61,11 @@ pub fn[T] Rng::shuffle(self : Rng, values : Array[T]) -> Unit {
 
 ///|
 /// SiLU hidden layers, row-major [output,input] weights followed by biases.
+#derive(Debug)
 pub(all) struct MLP {
   dimensions : Array[Int32]
   parameters : Array[Double]
-} derive(Debug)
+}
 
 ///|
 pub fn MLP::new(
@@ -164,10 +166,11 @@ pub fn MLP::snapshot(self : MLP) -> MLP {
 }
 
 ///|
+#derive(Debug)
 pub(all) struct Normalization {
   mean : Array[Double]
   scale : Array[Double]
-} derive(Debug)
+}
 
 ///|
 pub fn finite(value : Double) -> Bool {

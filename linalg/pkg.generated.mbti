@@ -11,20 +11,22 @@ pub fn least_squares(Array[Array[Double]], Array[Array[Double]], rcond? : Double
 pub fn solve(Array[Array[Double]], Array[Array[Double]], tolerance? : Double) -> Array[Array[Double]] raise LinearAlgebraError
 
 // Errors
+#derive(@debug.Debug)
 pub suberror LinearAlgebraError {
   Invalid(String)
-  Singular(Int)
-} derive(@debug.Debug)
+  Singular(Int32)
+}
 pub fn LinearAlgebraError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) struct LeastSquares {
   solution : Array[Array[Double]]
-  rank : Int
+  rank : Int32
   residual_sum_squares : Array[Double]
   condition_estimate : Double
-  pivots : Array[Int]
-} derive(@debug.Debug)
+  pivots : Array[Int32]
+}
 pub fn LeastSquares::to_repr(Self) -> @debug.Repr
 
 // Type aliases

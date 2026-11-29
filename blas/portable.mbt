@@ -1,8 +1,6 @@
 ///|
 /// Non-native targets expose the same selection API and reject dynamic loading explicitly.
-enum Handle {
-  UnavailableHandle
-}
+enum Handle {}
 
 ///|
 fn load_handle(_path : String) -> Handle raise BlasError {
