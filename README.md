@@ -1,5 +1,7 @@
 # MoonNum
 
+[中文文档](README_CN.md) | [Product Contract](docs/PRODUCT_CONTRACT.md)
+
 MoonBit module `vectie/moonnum@0.1.0` for shared numerical code in MoonRobo and MoonPhys.
 Source lives at [vectie/moonnum](https://github.com/vectie/moonnum). A Mooncakes
 registry release remains separate from this source publication.
