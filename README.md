@@ -1,7 +1,7 @@
 # MoonNum
 
 MoonBit module `vectie/moonnum@0.1.0` for shared numerical code in MoonRobo and MoonPhys.
-Source lives at [vectie/moonnum](https://github.com/vectie/moonnum); a Mooncakes
+Source lives at [vectie/moonnum](https://github.com/vectie/moonnum). A Mooncakes
 registry release remains separate from this source publication.
 
 | Package | Purpose |
@@ -14,7 +14,7 @@ registry release remains separate from this source publication.
 
 See [API.md](API.md) for precise numerical, ownership, shape, checkpoint and backend contracts. Generated interfaces are checked in beside each package.
 
-The compatibility sources originated in MoonRobo's `src/learning_numeric/{autodiff,network,adam}.mbt`. Geometry originated in MoonMoon's `src/moonphys/{vector,transform}.mbt`. Original repository sources remain preserved by the integration task. Both upstream modules declare Apache-2.0; the copied license is retained here.
+The compatibility sources originated in MoonRobo's `src/learning_numeric/{autodiff,network,adam}.mbt`. Geometry originated in MoonMoon's `src/moonphys/{vector,transform}.mbt`. Original repository sources remain preserved by the integration task. Both upstream modules declare Apache-2.0, and the copied license is retained here.
 
 Validation performed: `moon check --target all`, `moon info`, `moon fmt`, and `clang -std=c11 -Wall -Wextra -Werror -fsyntax-only -I /Users/kq/.moon/include blas/blas_stub.c`. Deprecation warnings inherited from existing derived traits and Float conversions do not prevent type checking.
 
